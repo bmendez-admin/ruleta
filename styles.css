@@ -1,0 +1,270 @@
+:root {
+  --blanco: #FFFFFF;
+  --negro: #1E1E1E;
+  --gris-claro: #F2F2F2;
+
+  --morado-fondo: #2a042d;
+  --morado-boton: #711478;
+  --morado-flecha: #651e7a;
+  --morado-letras: #b536b9;
+
+  --naranja-fondo: #ec7f06;
+  --naranja-boton: #f7982b;
+  --naranja-borde: #f1661b;
+  --naranja-letras: #f9a110;
+
+  --dorado: #a5753d;
+  --fuente: sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("FONDO RULETA.png") center/cover no-repeat;
+  color: var(--texto);
+}
+
+.fondo-imagen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+main {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cont-datos {
+  width: 50%;
+  height: 100%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Botón primario */
+.boton {
+  background-color: var(--naranja-boton);
+  color: var(--blanco);
+  margin-top: 22rem;
+  width: 20rem;
+  height: 5rem;
+  border-radius: 50px;
+  border: 10px solid var(--naranja-borde);
+  font-size: 3.5rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.6),
+    inset 0 5px 10px rgba(255, 255, 255, 0.1),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.boton:hover {
+  background-color: var(--blanco);
+  color: var(--fondo-ruleta);
+  border: none;
+  transform: translateY(-5px);
+}
+
+/* Botón secundario */
+.boton-secundario {
+  background-color: var(--morado-fondo);
+  color: var(--blanco);
+  margin-top: 1rem;
+  width: 2rem;
+  height: 2rem;
+  position: absolute;
+  top: 89%;
+  left: 2rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: rotate(45deg);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.6),
+    inset 0 5px 10px rgba(255, 255, 255, 0.1),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.boton-secundario:hover {
+  background-color: var(--naranja-boton);
+  transform: rotate(45deg) translateY(-5px);
+}
+
+.cont-ruleta {
+  width: 50%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ruleta {
+  position: relative;
+  top: 5.5rem;
+  right: 5rem;
+  z-index: 2;
+}
+
+#canvasRuleta {
+  width: 50rem;
+  height: 50rem;
+}
+
+.focos-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.foco {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--blanco), #fff8d6 40%, #f0c75e 80%);
+  border: 2px solid #f0c75e;
+  animation: brillar 1.5s infinite ease-in-out;
+}
+
+@keyframes brillar {
+  0%, 100% {
+    box-shadow: 
+      0 0 0px rgba(255, 255, 255, 1),
+      0 0 10px rgba(255, 255, 255, 0.9),
+      0 0 20px rgba(255, 215, 0, 0.8),
+      0 0 40px rgba(255, 165, 0, 0.6),
+      0 0 60px rgba(255, 140, 0, 0.4);
+    filter: brightness(1.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 5px rgba(255, 255, 255, 1),
+      0 0 20px rgba(255, 255, 255, 1),
+      0 0 35px rgba(255, 215, 0, 1),
+      0 0 50px rgba(255, 165, 0, 0.9),
+      0 0 80px rgba(255, 140, 0, 0.7),
+      0 0 100px rgba(255, 100, 0, 0.5);
+    filter: brightness(1.5);
+  }
+}
+
+/* Puntero */
+.puntero {
+  position: absolute;
+  top: -30px;
+  left: 400px;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  z-index: 2;
+}
+
+.puntero img {
+  width: 200px;
+  height: 170px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal-contenido {
+  background: var(--blanco);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  color: var(--morado-letras);
+}
+
+#textoPremio {
+  margin-top: 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--naranja-fondo);
+}
+
+.modal-contenido textarea {
+  width: 80%;
+  height: 200px;
+  border-radius: 10px;
+  padding: 1rem;
+  resize: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid var(--gris-claro);
+  outline: none;
+  color: var(--negro);
+  background-color: var(--blanco);
+  font-family: var(--fuente);
+}
+
+.modal-contenido textarea:focus {
+  border: 1px solid var(--morado-boton);
+  box-shadow: 0 4px 10px rgba(113, 20, 120, 0.3);
+}
+
+.modal-contenido button {
+  margin-top: 1.5rem;
+  background: linear-gradient(145deg, var(--naranja-fondo), #d67707);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--blanco);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(232, 136, 8, 0.3);
+}
+
+.modal-contenido button:hover {
+  background: linear-gradient(145deg, var(--morado-letras), #8a1ca5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(155, 31, 190, 0.4);
+}
+
+/* Confeti */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
